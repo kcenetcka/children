@@ -112,7 +112,9 @@ a:hover {
 .portrait-frame {
   width: var(--frame-size);
   height: var(--frame-size);
-  border: var(--frame-border) solid var(--stroke, var(--blue));
+  border: var(--frame-border) solid var(--blue);
+  border-radius: 1px;
+  background: #e6e6e6;
 }
 
 .portrait-frame::after {
@@ -120,7 +122,7 @@ a:hover {
   position: absolute;
   inset: auto calc(-1 * var(--frame-border)) calc(-1 * var(--frame-border));
   height: var(--frame-border);
-  background: var(--stroke);
+  background: var(--blue);
   clip-path: inset(0 round 0 0 1px 1px);
   z-index: 1;
 }
@@ -208,6 +210,7 @@ a:hover {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  clip-path: inset(0 round 1px);
 }
 
 .practice-heading {
@@ -266,15 +269,7 @@ a:hover {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.practice-note::before,
-.games-download a {
   clip-path: inset(0 round 1px);
-}
-
-.portrait-frame {
-  border-radius: 1px;
 }
 
 .games-download a:focus-visible {
@@ -404,6 +399,7 @@ a:hover {
 }
 
 .publication-details {
+  --section-gap: 27px;
   margin-top: 69px;
   font-size: 15px;
   line-height: 1.25;
@@ -416,11 +412,11 @@ a:hover {
 
 .sources + .publication-lines,
 .acknowledgment {
-  margin-top: 27px;
+  margin-top: var(--section-gap);
 }
 
 .sources + .publication-lines {
-  row-gap: 27px;
+  row-gap: var(--section-gap);
 }
 
 .sources {
@@ -529,8 +525,7 @@ a:hover {
 .art-category,
 .art-pair,
 .art-heading,
-.art-labels,
-.degree {
+.art-labels {
   display: contents;
 }
 
@@ -709,13 +704,8 @@ a:hover {
     margin-top: -6px;
   }
 
-  .art-heading > h3,
-  .degree {
+  .art-heading > h3 {
     white-space: nowrap;
-  }
-
-  .degree {
-    display: inline;
   }
 
   .art-heading > h3 br,
