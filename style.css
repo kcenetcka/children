@@ -22,6 +22,7 @@
 
 :root {
   --blue: #0057c0;
+  --frame-border: 3px;
   --green: #2c8b58;
   --red: #c53434;
   --frame-width: 1400px;
@@ -51,11 +52,11 @@ body {
   line-height: 1.36;
 }
 
-a:link {
+a:any-link {
   color: var(--blue);
 }
 
-a:visited {
+a:hover {
   color: var(--green);
 }
 
@@ -111,15 +112,16 @@ a:visited {
 .portrait-frame {
   width: var(--frame-size);
   height: var(--frame-size);
-  border: 3px solid var(--stroke, var(--blue));
+  border: var(--frame-border) solid var(--stroke, var(--blue));
 }
 
 .portrait-frame::after {
   content: "";
   position: absolute;
-  inset: auto -3px -3px;
-  height: 3px;
+  inset: auto calc(-1 * var(--frame-border)) calc(-1 * var(--frame-border));
+  height: var(--frame-border);
   background: var(--stroke);
+  clip-path: inset(0 round 0 0 1px 1px);
   z-index: 1;
 }
 
@@ -201,7 +203,7 @@ a:visited {
 }
 
 .practice-note::before {
-  border: 3px solid var(--blue);
+  border: var(--frame-border) solid var(--blue);
   content: "";
   position: absolute;
   inset: 0;
@@ -250,7 +252,53 @@ a:visited {
 }
 
 .games-download {
-  margin-top: var(--paragraph-gap);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 3vw, 26px);
+  margin-top: 30px;
+}
+
+.games-download a {
+  flex: none;
+  padding: 12px clamp(16px, 4vw, 34px);
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.practice-note::before,
+.games-download a {
+  clip-path: inset(0 round 1px);
+}
+
+.portrait-frame {
+  border-radius: 1px;
+}
+
+.games-download a:focus-visible {
+  clip-path: none;
+  border-radius: 1px;
+}
+
+.games-download a:hover {
+  background: var(--green);
+}
+
+.games-download-art {
+  position: relative;
+  width: 122px;
+  min-width: 0;
+  aspect-ratio: 500 / 730;
+  margin-top: 36px;
+}
+
+.games-download-art img {
+  left: -124%;
+  top: -43.56%;
+  width: 701.6%;
+  height: auto;
 }
 
 .resolution-errors {
